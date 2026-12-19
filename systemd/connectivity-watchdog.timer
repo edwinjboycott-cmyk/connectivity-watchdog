@@ -1,0 +1,10 @@
+[Unit]
+Description=Every 60 s: check internet and Tailscale, self-heal if PIA broke them
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

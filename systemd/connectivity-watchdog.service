@@ -1,0 +1,7 @@
+[Unit]
+Description=Connectivity self-heal (internet + Tailscale; disconnects PIA only if it broke things)
+
+[Service]
+Type=oneshot
+ExecStart=%h/connectivity-watchdog/connectivity-watchdog.sh
+TimeoutStartSec=150

@@ -1,0 +1,8 @@
+config
+*.log
+logs/
+state*
+*.txt
+!requirements.txt
+*.env
+secrets/

@@ -1,0 +1,23 @@
+# Copy to ./config and edit (shell syntax). connectivity-watchdog.sh reads ./config if it exists, else this file.
+# Every value can also be set as an environment variable instead.
+
+# Where alerts go: any command that reads the message on stdin. Empty = only logged.
+# Examples:
+#   CW_NOTIFY_CMD='notify-send "Connectivity watchdog" "$(cat)"'
+#   CW_NOTIFY_CMD='curl -s -d @- ntfy.sh/YOUR_TOPIC_HERE'
+#   CW_NOTIFY_CMD="$HOME/bin/my-bot-send"
+CW_NOTIFY_CMD=''
+
+# Failing checks in a row (one per minute) before it acts.
+CW_THRESHOLD=2
+# When ONLY Tailscale's "Online" flag is down (internet fine, peers answer): wait this many checks.
+CW_TS_GRACE=5
+# 1 = never switch PIA off for a Tailscale-only problem, just notify once. 0 = disconnect PIA after CW_TS_GRACE.
+CW_TS_NEVER_KILL_PIA=1
+
+# Optional: one peer as "TAILSCALE_IP=LAN_IP", used for the tailnet check when tailscale shows no direct LAN
+# path to any peer. Example: CW_PEER_LAN_FALLBACK="100.x.y.z=192.168.1.50"
+CW_PEER_LAN_FALLBACK=''
+
+# PIA's CLI.
+CW_PIACTL=/opt/piavpn/bin/piactl
